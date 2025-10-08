@@ -1,0 +1,103 @@
+/* Google font */
+@layer fonts {
+  /* outfit-regular - latin */
+  @font-face {
+    font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+    font-family: "Outfit";
+    font-style: normal;
+    font-weight: 400;
+    src: url("./assets/fonts/outfit-v14-latin-regular.woff2") format("woff2"); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+  }
+  /* outfit-500 - latin */
+  @font-face {
+    font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+    font-family: "Outfit";
+    font-style: normal;
+    font-weight: 500;
+    src: url("./assets/fonts/outfit-v14-latin-500.woff2") format("woff2"); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+  }
+  /* outfit-600 - latin */
+  @font-face {
+    font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+    font-family: "Outfit";
+    font-style: normal;
+    font-weight: 600;
+    src: url("./assets/fonts/outfit-v14-latin-600.woff2") format("woff2"); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+  }
+  /* outfit-700 - latin */
+  @font-face {
+    font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+    font-family: "Outfit";
+    font-style: normal;
+    font-weight: 700;
+    src: url("./assets/fonts/outfit-v14-latin-700.woff2") format("woff2"); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+  }
+}
+
+@import "tailwindcss";
+
+@theme {
+  --color-heroClr: #68d58510;
+  --color-primaryClr: #473bf0;
+  --color-secondaryClr: #f64b4b;
+  --color-bodyFontClr: #161c2d;
+  --font-outfit: "Outfit", sans-serif;
+}
+
+html {
+  @apply scroll-smooth;
+}
+body {
+  @apply font-outfit bg-white text-bodyFontClr;
+}
+
+@layer utilities {
+  .container {
+    @apply px-4 mx-auto sm:px-8 lg:px-12 max-w-[1110px];
+  }
+  .section {
+    @apply py-24 lg:py-28;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply leading-tight;
+  }
+  h1 {
+    font-size: 1.875rem;
+    font-size: clamp(
+      1.875rem,
+      1.115506329113924rem + 3.79746835443038vw,
+      3.75rem
+    );
+  }
+  h2 {
+    @apply font-bold;
+    font-size: 1.875rem;
+    font-size: clamp(
+      1.875rem,
+      1.7231012658227849rem + 0.759493670886076vw,
+      2.25rem
+    );
+  }
+  h3 {
+    @apply text-xl font-bold;
+  }
+  p {
+    font-size: 1rem;
+    font-size: clamp(
+      1rem,
+      0.9493670886075949rem + 0.25316455696202533vw,
+      1.125rem
+    );
+  }
+  button {
+    @apply cursor-pointer;
+  }
+}
+
+/* Header */
+.link {
+  @apply font-bold py-1.5 relative after:absolute after:bottom-0 after:left-1/2 after:-translate-x-1/2 after:bg-black after:h-0.5 after:w-0 after:rounded-xl after:transition-[width] hover:after:w-full;
+}
